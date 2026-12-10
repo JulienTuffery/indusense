@@ -1,0 +1,25 @@
+# Configuration locale et secrets
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# IntelliJ IDEA
+.idea/
+
+# Jupyter
+.ipynb_checkpoints/
+Untitled.ipynb
+
+# Sauvegardes
+*.bak
+
+# Docker - dépôt externe
+.docker/
+
+# Configuration locale Claude
+.claude/settings.local.json
