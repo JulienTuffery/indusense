@@ -7,7 +7,7 @@ from alembic import context
 
 # Base commune et tous les modèles (l'import enregistre les tables dans Base.metadata)
 from bronze.models import (  # noqa: F401
-    SCHEMA,
+    SCHEMA as BRONZE_SCHEMA,
     Base,
     IngestionBatch,
     Machine,
@@ -16,6 +16,12 @@ from bronze.models import (  # noqa: F401
     Telemetry,
 )
 
+# Modèles Silver : même Base (même MetaData), schéma silver déclaré sur chaque modèle
+import silver.models  # noqa: F401
+from silver.models import SCHEMA as SILVER_SCHEMA
+import silver.restricted_models  # noqa: F401,E402  (schéma à accès restreint, migration 0003)
+from silver.restricted_models import SCHEMA as RESTRICTED_SCHEMA
+
 config = context.config
 
 if config.config_file_name is not None:
@@ -23,8 +29,10 @@ if config.config_file_name is not None:
 
 target_metadata = Base.metadata
 
-# Tables attendues du schéma bronze : seules celles-ci sont comparées.
-EXPECTED_TABLES = {table.name for table in Base.metadata.sorted_tables}
+# Schémas gérés par Alembic et tables attendues, identifiées par (schéma, table) :
+# les noms machine, telemetry et maintenance existent dans les DEUX schémas.
+MANAGED_SCHEMAS = {BRONZE_SCHEMA, SILVER_SCHEMA, RESTRICTED_SCHEMA}
+EXPECTED_TABLES = {(table.schema, table.name) for table in Base.metadata.sorted_tables}
 
 
 def get_database_url() -> str:
@@ -39,18 +47,18 @@ def get_database_url() -> str:
 
 
 def include_name(name, type_, parent_names):
-    """Limite la réflexion au schéma bronze et à ses tables attendues."""
+    """Limite la réflexion aux schémas bronze et silver et à leurs tables attendues."""
     if type_ == "schema":
-        return name == SCHEMA
+        return name in MANAGED_SCHEMAS
     if type_ == "table":
-        return parent_names.get("schema_name") == SCHEMA and name in EXPECTED_TABLES
+        return (parent_names.get("schema_name"), name) in EXPECTED_TABLES
     return True
 
 
 def include_object(obj, name, type_, reflected, compare_to):
-    """Ne compare que les tables attendues du schéma bronze (et leurs objets)."""
+    """Ne compare que les tables attendues des schémas bronze et silver (et leurs objets)."""
     if type_ == "table":
-        return obj.schema == SCHEMA and name in EXPECTED_TABLES
+        return (obj.schema, name) in EXPECTED_TABLES
     return True
 
 

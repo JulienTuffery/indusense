@@ -1,0 +1,132 @@
+{
+  "nature": "DÉFINITIF - construction Silver en base, silver_run dfb6acbe, statut EN_REVUE",
+  "silver_run_id": "dfb6acbe-863c-4be4-897c-b648ca3262ee",
+  "publication_status": "EN_REVUE",
+  "run_status": "SUCCEEDED",
+  "lot_bronze": "63a50c64-43ae-4ced-9022-091a0ad81119",
+  "regles": {
+    "version": "silver-rules-v2",
+    "sha256": "0bbf35a36d466fa894b583f52ce7302bf223dd47a7ec7d30b2d4ce4d728b5724"
+  },
+  "migrations": [
+    "0001_bronze_initial",
+    "0002_silver_initial",
+    "0003_silver_restricted"
+  ],
+  "code": {
+    "commit_git": "fd7c69c267c40ffeee146442ec93c4eaf3f38055",
+    "remarque": "modifications non commitées (aucun commit automatique)"
+  },
+  "imputation_realisee": false,
+  "label_panne_produit": false,
+  "donnees_personnelles_brutes": false,
+  "artefacts": [
+    {
+      "fichier": "controles_construction.json",
+      "octets": 13616,
+      "sha256": "ea8ef018f13ff9211aae31cbfdcbab8e67aa7e9525d17256631e6d857e90c345",
+      "description": "Volumes, rapprochement, contrôles, exclusions, journal agrégé"
+    },
+    {
+      "fichier": "corrections_maintenance.csv",
+      "octets": 6614,
+      "sha256": "0adf50e3d430357236b64dab6d21e23b0996c0999c4ce4b8c6dff1d5d5186868",
+      "description": "Journal des 24 corrections de machine (SIL-MNT-01)"
+    },
+    {
+      "fichier": "diagnostic_63a50c64-43ae-4ced-9022-091a0ad81119.json",
+      "octets": 16562,
+      "sha256": "6f64a0c6207ba386ba4b4cc26f333ed3855d635223bbca5f96924b244ae50fbd",
+      "description": ""
+    },
+    {
+      "fichier": "figures/boxplot_pressure_bar_63a50c64.png",
+      "octets": 48133,
+      "sha256": "c3482517e9acdc0d9fe52583c688d72e37da47d319130f464012c3688321dfd9",
+      "description": ""
+    },
+    {
+      "fichier": "figures/boxplot_rotation_mean_rpm_63a50c64.png",
+      "octets": 52234,
+      "sha256": "2b0f572bd24b27739377770e64b24d77b2aa4c8a2f6babeb5b427a682b487499",
+      "description": ""
+    },
+    {
+      "fichier": "figures/boxplot_temperature_c_63a50c64.png",
+      "octets": 45325,
+      "sha256": "abdc44b7e194f29a1ff449ca1b8c4a51a3ca424d0e7377f5348cd28180079b27",
+      "description": ""
+    },
+    {
+      "fichier": "figures/contexte_48h_63a50c64.png",
+      "octets": 85461,
+      "sha256": "1d9eccc9b6c462d16a53245f93dc05c7b0e9b5ff6aa3f5c6a782d4dc6a53cbd9",
+      "description": ""
+    },
+    {
+      "fichier": "rapport_diagnostic_63a50c64-43ae-4ced-9022-091a0ad81119.md",
+      "octets": 16103,
+      "sha256": "c70a2e2f68bf3937e004d25ac6f6ac517a35f24ed09e7cf5261d081c9f636f98",
+      "description": ""
+    },
+    {
+      "fichier": "registre_absences.csv",
+      "octets": 73879,
+      "sha256": "70630e72454f647ba80531f18a4b9d47928a66070750b1d7412ede73f4310b7a",
+      "description": "Registre des absences (séquences consécutives, aucune imputation)"
+    },
+    {
+      "fichier": "registre_atypies.csv",
+      "octets": 5595696,
+      "sha256": "eafd0d8369e4ab937d003fdb653080357c50d53c5dbb2aa2c2abb617d32119fd",
+      "description": "Registre des atypies (une ligne par observation détectée, toutes conservées)"
+    },
+    {
+      "fichier": "registre_reemissions.csv",
+      "octets": 610564,
+      "sha256": "90d51dad3f242c805d0ad5dc81ad77675ab4d29a0d0fa70e1b9cffc307d9d9c0",
+      "description": "Registre des réémissions IoT (une ligne par émission des groupes multiples)"
+    },
+    {
+      "fichier": "registre_transformations.csv",
+      "octets": 329774,
+      "sha256": "2a79d857e31e679bc156a62a98c16f97608b93056eff5aceae7013b329498ff9",
+      "description": "Registre des transformations (valeur modifiée / ligne écartée, position Bronze)"
+    },
+    {
+      "fichier": "sequences_absence_63a50c64-43ae-4ced-9022-091a0ad81119.csv",
+      "octets": 31974,
+      "sha256": "cb23c20e7af3e5618d58b67a1390e9ac9c1d7d92726ecc8e3318f21a5b006007",
+      "description": ""
+    },
+    {
+      "fichier": "temps_b/cellules_absentes.csv",
+      "octets": 234120,
+      "sha256": "bf139e2a4ae75a5e5306afa9d207b3207bcaeddc90ac508a8ee5b9b2a84cab52",
+      "description": "Temps B : état machine de chaque cellule absente"
+    },
+    {
+      "fichier": "temps_b/decisions_imputation.csv",
+      "octets": 2938,
+      "sha256": "3c037a198ea01f61a724779ca07f05afc3eb3fa255032d941ac680ec497b3620",
+      "description": "Temps B : table des décisions d'imputation"
+    },
+    {
+      "fichier": "temps_b/eligibilite_sequences.csv",
+      "octets": 42855,
+      "sha256": "ccf2daaa3f1ec76a461b1d63dae57c59ca4a51ec699a02048be590e611d5b69a",
+      "description": "Temps B : décision d'éligibilité par séquence d'absence (aucune imputation)"
+    },
+    {
+      "fichier": "temps_b/synthese_eligibilite.json",
+      "octets": 565,
+      "sha256": "92e8a84e9bb24fb06a430253d62da42357ce5d02d570aaa05e35bcfa389b990d",
+      "description": "Temps B : comptages sans double comptage"
+    }
+  ],
+  "temps_b": {
+    "imputation_realisee": false,
+    "mesures_originales_modifiees": false,
+    "politique": "config/silver/politique_imputation.md"
+  }
+}

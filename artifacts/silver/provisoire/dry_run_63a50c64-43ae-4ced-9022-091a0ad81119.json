@@ -1,0 +1,483 @@
+{
+  "nature": "PROVISOIRE - dry-run en mémoire, aucune construction Silver en base",
+  "lot_bronze": "63a50c64-43ae-4ced-9022-091a0ad81119",
+  "regles": {
+    "version": "silver-rules-v2",
+    "sha256": "0bbf35a36d466fa894b583f52ce7302bf223dd47a7ec7d30b2d4ce4d728b5724"
+  },
+  "construction_valide": true,
+  "volumes": {
+    "telemetry_lignes_bronze": 135626,
+    "telemetry_observations_silver": 134280,
+    "telemetry_groupes_multiples": 1340,
+    "telemetry_groupes_doubles": 1334,
+    "telemetry_groupes_triples": 6,
+    "telemetry_reemissions_ecartees": 1346,
+    "telemetry_provenances": 135626,
+    "machines": 15,
+    "incidents": 1245,
+    "maintenances": 115,
+    "maintenances_corrigees": 24
+  },
+  "rapprochement": [
+    {
+      "table_silver": "machine",
+      "table_bronze": "machine",
+      "lignes_bronze": 15,
+      "entites_silver": 15,
+      "provenances": 15,
+      "reemissions_ecartees": 0,
+      "exclusions_tracees": 0,
+      "rejets": 0
+    },
+    {
+      "table_silver": "telemetry",
+      "table_bronze": "telemetry",
+      "lignes_bronze": 135626,
+      "entites_silver": 134280,
+      "provenances": 135626,
+      "reemissions_ecartees": 1346,
+      "exclusions_tracees": 0,
+      "rejets": 0
+    },
+    {
+      "table_silver": "incident",
+      "table_bronze": "releves_incidents",
+      "lignes_bronze": 1245,
+      "entites_silver": 1245,
+      "provenances": 1245,
+      "reemissions_ecartees": 0,
+      "exclusions_tracees": 0,
+      "rejets": 0
+    },
+    {
+      "table_silver": "maintenance",
+      "table_bronze": "maintenance",
+      "lignes_bronze": 115,
+      "entites_silver": 115,
+      "provenances": 115,
+      "reemissions_ecartees": 0,
+      "exclusions_tracees": 0,
+      "rejets": 0
+    }
+  ],
+  "invariants": [
+    {
+      "controle": "machine : provenances + exclusions tracées = lignes Bronze",
+      "attendu": 15,
+      "obtenu": 15,
+      "ok": true
+    },
+    {
+      "controle": "machine : entités + réémissions écartées + exclusions = lignes Bronze",
+      "attendu": 15,
+      "obtenu": 15,
+      "ok": true
+    },
+    {
+      "controle": "machine : chaque entité a une provenance",
+      "attendu": [
+        "MACH-01",
+        "MACH-02",
+        "MACH-03",
+        "MACH-04",
+        "MACH-05",
+        "MACH-06",
+        "MACH-07",
+        "MACH-08",
+        "MACH-09",
+        "MACH-10",
+        "MACH-11",
+        "MACH-12",
+        "MACH-13",
+        "MACH-14",
+        "MACH-15"
+      ],
+      "obtenu": [
+        "MACH-01",
+        "MACH-02",
+        "MACH-03",
+        "MACH-04",
+        "MACH-05",
+        "MACH-06",
+        "MACH-07",
+        "MACH-08",
+        "MACH-09",
+        "MACH-10",
+        "MACH-11",
+        "MACH-12",
+        "MACH-13",
+        "MACH-14",
+        "MACH-15"
+      ],
+      "ok": true
+    },
+    {
+      "controle": "machine : provenances issues du lot source",
+      "attendu": true,
+      "obtenu": true,
+      "ok": true
+    },
+    {
+      "controle": "machine : clé primaire unique",
+      "attendu": 15,
+      "obtenu": 15,
+      "ok": true
+    },
+    {
+      "controle": "telemetry : provenances + exclusions tracées = lignes Bronze",
+      "attendu": 135626,
+      "obtenu": 135626,
+      "ok": true
+    },
+    {
+      "controle": "telemetry : entités + réémissions écartées + exclusions = lignes Bronze",
+      "attendu": 135626,
+      "obtenu": 135626,
+      "ok": true
+    },
+    {
+      "controle": "telemetry : chaque entité a une provenance",
+      "attendu": 134280,
+      "obtenu": 134280,
+      "ok": true
+    },
+    {
+      "controle": "telemetry : provenances issues du lot source",
+      "attendu": true,
+      "obtenu": true,
+      "ok": true
+    },
+    {
+      "controle": "telemetry : clé primaire unique",
+      "attendu": 134280,
+      "obtenu": 134280,
+      "ok": true
+    },
+    {
+      "controle": "incident : provenances + exclusions tracées = lignes Bronze",
+      "attendu": 1245,
+      "obtenu": 1245,
+      "ok": true
+    },
+    {
+      "controle": "incident : entités + réémissions écartées + exclusions = lignes Bronze",
+      "attendu": 1245,
+      "obtenu": 1245,
+      "ok": true
+    },
+    {
+      "controle": "incident : chaque entité a une provenance",
+      "attendu": 1245,
+      "obtenu": 1245,
+      "ok": true
+    },
+    {
+      "controle": "incident : provenances issues du lot source",
+      "attendu": true,
+      "obtenu": true,
+      "ok": true
+    },
+    {
+      "controle": "incident : clé primaire unique",
+      "attendu": 1245,
+      "obtenu": 1245,
+      "ok": true
+    },
+    {
+      "controle": "maintenance : provenances + exclusions tracées = lignes Bronze",
+      "attendu": 115,
+      "obtenu": 115,
+      "ok": true
+    },
+    {
+      "controle": "maintenance : entités + réémissions écartées + exclusions = lignes Bronze",
+      "attendu": 115,
+      "obtenu": 115,
+      "ok": true
+    },
+    {
+      "controle": "maintenance : chaque entité a une provenance",
+      "attendu": 115,
+      "obtenu": 115,
+      "ok": true
+    },
+    {
+      "controle": "maintenance : provenances issues du lot source",
+      "attendu": true,
+      "obtenu": true,
+      "ok": true
+    },
+    {
+      "controle": "maintenance : clé primaire unique",
+      "attendu": 115,
+      "obtenu": 115,
+      "ok": true
+    },
+    {
+      "controle": "telemetry : une émission retenue par observation",
+      "attendu": 134280,
+      "obtenu": 134280,
+      "ok": true
+    },
+    {
+      "controle": "telemetry : émission retenue = source_record_index maximal",
+      "attendu": true,
+      "obtenu": true,
+      "ok": true
+    },
+    {
+      "controle": "telemetry : unicité (machine_code, observed_at_utc)",
+      "attendu": 134280,
+      "obtenu": 134280,
+      "ok": true
+    },
+    {
+      "controle": "aucune colonne personnelle dans les tables Silver",
+      "attendu": [],
+      "obtenu": [],
+      "ok": true
+    },
+    {
+      "controle": "volume attendu (rules.yml) : telemetry_lignes_bronze",
+      "attendu": 135626,
+      "obtenu": 135626,
+      "ok": true
+    },
+    {
+      "controle": "volume attendu (rules.yml) : telemetry_observations_silver",
+      "attendu": 134280,
+      "obtenu": 134280,
+      "ok": true
+    },
+    {
+      "controle": "volume attendu (rules.yml) : telemetry_groupes_multiples",
+      "attendu": 1340,
+      "obtenu": 1340,
+      "ok": true
+    },
+    {
+      "controle": "volume attendu (rules.yml) : telemetry_groupes_doubles",
+      "attendu": 1334,
+      "obtenu": 1334,
+      "ok": true
+    },
+    {
+      "controle": "volume attendu (rules.yml) : telemetry_groupes_triples",
+      "attendu": 6,
+      "obtenu": 6,
+      "ok": true
+    },
+    {
+      "controle": "volume attendu (rules.yml) : telemetry_reemissions_ecartees",
+      "attendu": 1346,
+      "obtenu": 1346,
+      "ok": true
+    },
+    {
+      "controle": "volume attendu (rules.yml) : telemetry_provenances",
+      "attendu": 135626,
+      "obtenu": 135626,
+      "ok": true
+    },
+    {
+      "controle": "volume attendu (rules.yml) : machines",
+      "attendu": 15,
+      "obtenu": 15,
+      "ok": true
+    },
+    {
+      "controle": "volume attendu (rules.yml) : incidents",
+      "attendu": 1245,
+      "obtenu": 1245,
+      "ok": true
+    },
+    {
+      "controle": "volume attendu (rules.yml) : maintenances",
+      "attendu": 115,
+      "obtenu": 115,
+      "ok": true
+    },
+    {
+      "controle": "volume attendu (rules.yml) : maintenances_corrigees",
+      "attendu": 24,
+      "obtenu": 24,
+      "ok": true
+    },
+    {
+      "controle": "machine : version des règles de typage Bronze",
+      "attendu": "infer-rules-v2",
+      "obtenu": "infer-rules-v2",
+      "ok": true
+    },
+    {
+      "controle": "telemetry : version des règles de typage Bronze",
+      "attendu": "infer-rules-v2",
+      "obtenu": "infer-rules-v2",
+      "ok": true
+    },
+    {
+      "controle": "releves_incidents : version des règles de typage Bronze",
+      "attendu": "infer-rules-v2",
+      "obtenu": "infer-rules-v2",
+      "ok": true
+    },
+    {
+      "controle": "maintenance : version des règles de typage Bronze",
+      "attendu": "infer-rules-v2",
+      "obtenu": "infer-rules-v2",
+      "ok": true
+    },
+    {
+      "controle": "maintenance.description : aucun nom ni badge d'opérateur (SIL-RGPD-13)",
+      "attendu": 0,
+      "obtenu": 0,
+      "ok": true
+    },
+    {
+      "controle": "machine : row_checksum Bronze recalculé identique (écarts)",
+      "attendu": 0,
+      "obtenu": 0,
+      "ok": true
+    },
+    {
+      "controle": "telemetry : row_checksum Bronze recalculé identique (écarts)",
+      "attendu": 0,
+      "obtenu": 0,
+      "ok": true
+    },
+    {
+      "controle": "releves_incidents : row_checksum Bronze recalculé identique (écarts)",
+      "attendu": 0,
+      "obtenu": 0,
+      "ok": true
+    },
+    {
+      "controle": "maintenance : row_checksum Bronze recalculé identique (écarts)",
+      "attendu": 0,
+      "obtenu": 0,
+      "ok": true
+    }
+  ],
+  "anomalies_bloquantes": [],
+  "exclusions": {
+    "incident": []
+  },
+  "journal": [
+    {
+      "rule_ref": "SIL-REF-01@v1",
+      "table": "telemetry",
+      "action": "renommage machine_id -> machine_code",
+      "count": 135626,
+      "details": {}
+    },
+    {
+      "rule_ref": "SIL-TIME-01@v1",
+      "table": "telemetry",
+      "action": "horodatage UTC+0 -> observed_at_utc",
+      "count": 135626,
+      "details": {}
+    },
+    {
+      "rule_ref": "SIL-DEDUP-01@v1",
+      "table": "telemetry",
+      "action": "dernière émission retenue",
+      "count": 134280,
+      "details": {
+        "groupes_multiples": 1340,
+        "tailles_de_groupe": {
+          "1": 132940,
+          "2": 1334,
+          "3": 6
+        }
+      }
+    },
+    {
+      "rule_ref": "SIL-DEDUP-01@v1",
+      "table": "telemetry",
+      "action": "réémission écartée (provenance conservée)",
+      "count": 1346,
+      "details": {}
+    },
+    {
+      "rule_ref": "SIL-TIME-01@v1",
+      "table": "incident",
+      "action": "date + heure UTC+0 -> occurred_at_utc",
+      "count": 1245,
+      "details": {}
+    },
+    {
+      "rule_ref": "SIL-INC-11@v1",
+      "table": "incident",
+      "action": "shift calculé depuis l'heure UTC",
+      "count": 1245,
+      "details": {}
+    },
+    {
+      "rule_ref": "SIL-INC-11@v1",
+      "table": "incident",
+      "action": "code shift source discordant (remplacé, provenance conservée)",
+      "count": 150,
+      "details": {
+        "detail": {
+          "apres-midi->nuit (21h)": 43,
+          "matin->apres-midi (13h)": 64,
+          "nuit->matin (5h)": 43
+        }
+      }
+    },
+    {
+      "rule_ref": "SIL-TIME-02@v1",
+      "table": "maintenance",
+      "action": "instant + décalage explicite conservé",
+      "count": 115,
+      "details": {}
+    },
+    {
+      "rule_ref": "SIL-MNT-01@v1",
+      "table": "maintenance",
+      "action": "machine corrigée par l'incident associé",
+      "count": 24,
+      "details": {
+        "maintenances_liees": 25
+      }
+    },
+    {
+      "rule_ref": "SIL-INC-10@v1",
+      "table": "incident",
+      "action": "exclu du Silver analytique (tracé)",
+      "count": 0,
+      "details": {
+        "incidents_sans_type": 0
+      }
+    },
+    {
+      "rule_ref": "SIL-MISS-01@v1",
+      "table": "maintenance",
+      "action": "absence reconnue -> NULL (related_incident_id, jeton NULL SQL)",
+      "count": 90,
+      "details": {}
+    },
+    {
+      "rule_ref": "SIL-MISS-01@v1",
+      "table": "telemetry",
+      "action": "absence reconnue -> NULL (pressure_bar, jeton '')",
+      "count": 982,
+      "details": {}
+    },
+    {
+      "rule_ref": "SIL-MISS-01@v1",
+      "table": "telemetry",
+      "action": "absence reconnue -> NULL (rotation_mean_rpm, jeton '')",
+      "count": 949,
+      "details": {}
+    },
+    {
+      "rule_ref": "SIL-MISS-01@v1",
+      "table": "telemetry",
+      "action": "absence reconnue -> NULL (temperature_c, jeton '')",
+      "count": 883,
+      "details": {}
+    }
+  ]
+}

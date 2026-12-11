@@ -8,7 +8,8 @@ COMPOSE := docker compose -f .docker/docker-compose.yml
 UV_ENV  := uv run --env-file .env
 
 .DEFAULT_GOAL := help
-.PHONY: help install db-up db-down db-status migration migrate bronze bronze-check report notebook
+.PHONY: help install db-up db-down db-status migration migrate bronze bronze-check report notebook \
+	silver-check silver-build silver-profile silver-report test
 
 help: ## Liste les cibles disponibles
 	@Write-Host "Cibles InduSense :"
@@ -22,6 +23,11 @@ help: ## Liste les cibles disponibles
 	@Write-Host "  bronze-check  Verification des sources, aucune ecriture en base"
 	@Write-Host "  report        Rapport du dernier lot SUCCEEDED (ou BATCH=<batch_id>)"
 	@Write-Host "  notebook      Lance JupyterLab avec DATABASE_URL"
+	@Write-Host "  test          Tests unitaires Bronze + Silver (sans base ; tests de lot si DATABASE_URL)"
+	@Write-Host "  silver-check  Dry-run Silver : Bronze en lecture seule, AUCUNE ecriture en base"
+	@Write-Host "  silver-profile Diagnostics Silver provisoires (JSON/CSV, artifacts/silver/provisoire)"
+	@Write-Host "  silver-report Rapport Markdown + figures provisoires (artifacts/silver/provisoire)"
+	@Write-Host "  silver-build  Construction Silver REELLE (etape 3-B) : make silver-build CONFIRM=oui"
 
 install: ## uv sync
 	uv sync
@@ -52,3 +58,23 @@ report: ## Rapport Markdown (dernier lot SUCCEEDED par defaut)
 
 notebook: ## JupyterLab avec les variables de .env
 	$(UV_ENV) jupyter lab
+
+test: ## Tests unitaires (unittest)
+	$(UV_ENV) python -m unittest discover -s tests -v
+
+silver-check: ## Dry-run Silver sans ecriture en base (artefacts provisoires)
+	$(UV_ENV) python -m silver.build --check
+
+silver-profile: ## Diagnostics provisoires (absences, reemissions, atypies, capacites)
+	$(UV_ENV) python -m silver.profile
+
+silver-report: ## Rapport Markdown et figures provisoires
+	$(UV_ENV) python -m silver.report
+
+silver-build: ## Construction Silver reelle (etape 3-B, apres migration 0002) : CONFIRM=oui
+ifeq ($(CONFIRM),oui)
+	$(UV_ENV) python -m silver.build --apply
+else
+	@Write-Host "Refus : construction reelle reservee a l etape 3-B. Relancer avec CONFIRM=oui apres application de la migration 0002."
+	@exit 1
+endif

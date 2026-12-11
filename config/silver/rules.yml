@@ -1,0 +1,668 @@
+# Règles métier et techniques de la couche Silver InduSense
+# ----------------------------------------------------------------------------
+# Ce fichier contient les RÈGLES. Le moteur (silver/*.py) les lit et les applique ;
+# les décisions et leur historique sont tenus dans registre_decisions_silver.md.
+#
+# Chaque règle porte : id, version, statut, justification, validateur, date, active.
+#   statut  : VALIDEE    -> décision confirmée (métier ou porteur du projet)
+#             EN_ATTENTE -> réponse métier attendue : JAMAIS exécutée
+#   active  : une règle EN_ATTENTE ne peut pas être active (refus au chargement).
+#   type    : transformation (modifie la représentation Silver)
+#             controle       (bloque la construction si violé)
+#             detection      (signale, ne modifie rien)
+#             diagnostic     (statistique descriptive, ne modifie rien)
+#   date    : date de validation (VALIDEE) ou d'enregistrement de la question (EN_ATTENTE)
+#
+# Le pipeline est déterministe : aucune règle ne dépend de l'heure d'exécution,
+# d'un tirage aléatoire ou d'un appel à un service externe (aucun LLM).
+# Toute modification d'une règle validée doit incrémenter sa `version` et la
+# `version` du fichier ; l'empreinte SHA-256 du fichier est tracée dans silver_run.
+
+version: silver-rules-v2
+date: 2026-12-11
+lot_bronze_reference: 63a50c64-43ae-4ced-9022-091a0ad81119
+lots_bronze_autorises:
+  - 63a50c64-43ae-4ced-9022-091a0ad81119
+regles_typage_bronze_attendues: infer-rules-v2
+
+# Volumes attendus pour le lot de référence (contrôle de non-régression du dry-run)
+controles_lot_reference:
+  telemetry_lignes_bronze: 135626
+  telemetry_observations_silver: 134280
+  telemetry_groupes_multiples: 1340
+  telemetry_groupes_doubles: 1334
+  telemetry_groupes_triples: 6
+  telemetry_reemissions_ecartees: 1346
+  telemetry_provenances: 135626
+  machines: 15
+  incidents: 1245
+  maintenances: 115
+  maintenances_corrigees: 24
+
+regles:
+
+  # ==========================================================================
+  # Typage et identifiants
+  # ==========================================================================
+  - id: SIL-TYP-01
+    version: 1
+    titre: Conversion des types sans perte de précision
+    categorie: typage
+    type: transformation
+    statut: VALIDEE
+    active: true
+    justification: >-
+      Les mesures sont converties du texte vers NUMERIC par Decimal (jamais par float) :
+      aucune décimale n'est perdue. Une valeur non reconnue (ni nombre, ni absence
+      reconnue) n'est jamais transformée silencieusement : elle bloque la construction.
+    validateur: Porteur du projet (TP2)
+    date: 2026-12-11
+    source: D-12, P-05
+    parametres:
+      booleen_vrai: ["1"]
+      booleen_faux: ["0"]
+
+  - id: SIL-TYP-02
+    version: 1
+    titre: Conservation des identifiants à l'identique
+    categorie: typage
+    type: controle
+    statut: VALIDEE
+    active: true
+    justification: >-
+      machine_code, incident_id et maintenance_id sont recopiés sans modification
+      (ni casse, ni espaces, ni conversion numérique). Un identifiant absent ou en double
+      dans une source bloque la construction : aucune règle de consolidation n'est validée.
+    validateur: Porteur du projet (TP2)
+    date: 2026-12-11
+    source: P-02
+
+  # ==========================================================================
+  # Valeurs manquantes
+  # ==========================================================================
+  - id: SIL-MISS-01
+    version: 1
+    titre: NULL, N/A et chaîne vide représentent une valeur manquante
+    categorie: valeurs_manquantes
+    type: transformation
+    statut: VALIDEE
+    active: true
+    justification: >-
+      Aucun code générique d'absence spécifique n'existe. Les jetons reconnus deviennent
+      NULL en Silver ; ce n'est pas une imputation. Aucune cause n'est attribuée
+      individuellement à une absence (capteur défaillant, machine arrêtée).
+    validateur: Jean-Luc (référent métier)
+    date: 2026-12-11
+    source: D-13
+    parametres:
+      jetons: ["", "NULL", "N/A"]
+      ignorer_espaces: true
+      ignorer_casse: true
+
+  - id: SIL-MISS-02
+    version: 1
+    titre: Les zéros sont conservés
+    categorie: valeurs_manquantes
+    type: transformation
+    statut: VALIDEE
+    active: true
+    justification: >-
+      Un zéro peut être valide selon la variable : il n'est jamais converti en NULL.
+      Sa validité variable par variable reste en attente (SIL-MISS-10).
+    validateur: Jean-Luc (référent métier)
+    date: 2026-12-11
+    source: D-13
+
+  - id: SIL-MISS-03
+    version: 1
+    titre: Distinguer cellule vide et heure sans relevé
+    categorie: valeurs_manquantes
+    type: detection
+    statut: VALIDEE
+    active: true
+    justification: >-
+      Une cellule vide (relevé reçu, mesure absente) et une heure sans aucun relevé
+      sont deux absences de nature différente, comptées séparément.
+    validateur: Jean-Luc (référent métier)
+    date: 2026-12-11
+    source: D-13
+    parametres:
+      grille: horaire
+      bornes_grille: min_max_du_lot      # de la première à la dernière heure du lot, pour chaque machine
+
+  - id: SIL-MISS-04
+    version: 1
+    titre: Repérage des séquences d'absence au-delà de deux heures
+    categorie: valeurs_manquantes
+    type: detection
+    statut: VALIDEE
+    active: true
+    justification: >-
+      La durée maximale acceptable d'absence est de deux heures. Les séquences plus
+      longues sont signalées ; leur signification exacte et leur traitement restent
+      en attente (SIL-MISS-11). Aucune donnée n'est modifiée.
+    validateur: Jean-Luc (référent métier)
+    date: 2026-12-11
+    source: D-13
+    parametres:
+      duree_max_absence_heures: 2
+
+  # ==========================================================================
+  # Déduplication de la télémétrie
+  # ==========================================================================
+  - id: SIL-DEDUP-01
+    version: 1
+    titre: Réémissions IoT - la dernière émission reçue fait foi
+    categorie: deduplication
+    type: transformation
+    statut: VALIDEE
+    active: true
+    justification: >-
+      Un relevé attendu par machine et par heure, un capteur par variable. Les relevés
+      multiples sont des réémissions IoT jusqu'à acquittement (slow consumer). L'ordre
+      des lignes du CSV est l'ordre de réception : la ligne de source_record_index
+      maximal est retenue intégralement (ni moyenne, ni mélange de lignes, ni préférence
+      pour une ligne antérieure plus complète). Toutes les provenances sont conservées.
+    validateur: Jean-Luc (référent métier)
+    date: 2026-12-11
+    source: D-14 (réponse du 2026-12-11, 14h43)
+    parametres:
+      cle_regroupement: [machine_code, observed_at_utc]
+      critere: source_record_index_maximal
+
+  # ==========================================================================
+  # Horodatages
+  # ==========================================================================
+  - id: SIL-TIME-01
+    version: 1
+    titre: Télémétrie et incidents en UTC+0, sans changement d'heure
+    categorie: horodatage
+    type: transformation
+    statut: VALIDEE
+    active: true
+    justification: >-
+      Les horodatages de télémétrie et d'incidents sont en UTC+0, sans changement d'heure
+      saisonnier. L'horodatage est l'heure de départ de la donnée. Stockage en TIMESTAMPTZ
+      (observed_at_utc, occurred_at_utc) ; le texte source reste accessible via la provenance.
+    validateur: Jean-Luc (référent métier)
+    date: 2026-12-11
+    source: D-15
+    parametres:
+      format_telemetrie: "%Y-%m-%d %H:%M:%S"
+      format_incident_date: "%Y-%m-%d"
+      format_incident_heure: "%H:%M"
+      decalage_minutes: 0
+
+  - id: SIL-TIME-02
+    version: 1
+    titre: Décalage explicite des maintenances conservé
+    categorie: horodatage
+    type: transformation
+    statut: VALIDEE
+    active: true
+    justification: >-
+      maintenance_at porte un décalage explicite (« +00 ») : il est converti en instant
+      et conservé en minutes à côté, car TIMESTAMPTZ le normalise.
+    validateur: Porteur du projet (TP2)
+    date: 2026-12-11
+    source: D-09, P-06
+    parametres:
+      format_maintenance: "%Y-%m-%d %H:%M:%S"
+
+  # ==========================================================================
+  # Références machine
+  # ==========================================================================
+  - id: SIL-REF-01
+    version: 1
+    titre: machine_id et machine_code désignent la même machine
+    categorie: references
+    type: transformation
+    statut: VALIDEE
+    active: true
+    justification: >-
+      Sur le lot étudié, machine_id (télémétrie, incidents) et machine_code (référentiel,
+      maintenance) désignent la même machine : renommage en machine_code.
+    validateur: Jean-Luc (référent métier)
+    date: 2026-12-11
+    source: D-16, P-02
+
+  - id: SIL-REF-02
+    version: 1
+    titre: Aucune ligne orpheline supprimée silencieusement
+    categorie: references
+    type: controle
+    statut: VALIDEE
+    active: true
+    justification: >-
+      Un identifiant machine inconnu peut correspondre à une nouvelle machine : les
+      attributs du référentiel ne sont pas inventés et la ligne n'est pas supprimée.
+      Tant que SIL-REF-10 est en attente, une référence orpheline BLOQUE la construction
+      et est listée dans le rapport.
+    validateur: Jean-Luc (référent métier)
+    date: 2026-12-11
+    source: D-16
+
+  # ==========================================================================
+  # Incidents
+  # ==========================================================================
+  - id: SIL-INC-01
+    version: 1
+    titre: Échelle ordinale de gravité 1 à 5
+    categorie: incidents
+    type: controle
+    statut: VALIDEE
+    active: true
+    justification: >-
+      1 constat unique, 2 constat récurrent sans gravité sur la production, 3 impact
+      faible, 4 impact sérieux, 5 impact grave. Une valeur hors échelle bloque la
+      construction (contrainte CHECK en base).
+    validateur: Jean-Luc (référent métier)
+    date: 2026-12-11
+    source: D-17
+    parametres:
+      minimum: 1
+      maximum: 5
+      libelles:
+        1: Constat unique
+        2: Constat récurrent sans gravité sur la production
+        3: Impact faible
+        4: Impact sérieux
+        5: Impact grave
+
+  - id: SIL-INC-02
+    version: 1
+    titre: Plusieurs indicateurs type_* peuvent être actifs simultanément
+    categorie: incidents
+    type: controle
+    statut: VALIDEE
+    active: true
+    justification: Aucune contrainte d'exclusivité entre les indicateurs type_*.
+    validateur: Jean-Luc (référent métier)
+    date: 2026-12-11
+    source: D-17
+
+  - id: SIL-INC-03
+    version: 1
+    titre: Un incident n'est pas un label de panne
+    categorie: incidents
+    type: controle
+    statut: VALIDEE
+    active: true
+    justification: >-
+      Les incidents restent des signalements. Aucune colonne ni table de label de panne
+      n'est produite en Silver.
+    validateur: Porteur du projet (TP2)
+    date: 2026-12-11
+    source: D-10
+
+  # ==========================================================================
+  # Maintenance
+  # ==========================================================================
+  - id: SIL-MNT-01
+    version: 1
+    titre: La machine de l'incident associé fait foi pour la maintenance
+    categorie: maintenance
+    type: transformation
+    statut: VALIDEE
+    active: true
+    justification: >-
+      Lorsqu'une maintenance est associée à un incident, l'identifiant machine de
+      releves_incidents fait foi : les erreurs de saisie de machine_code dans maintenance
+      sont corrigées dans Silver (Bronze inchangé). Chaque correction est journalisée
+      (maintenance, incident, machine originale et corrigée, références Bronze des deux
+      sources, justification).
+    validateur: Jean-Luc (référent métier)
+    date: 2026-12-11
+    source: D-18
+    parametres:
+      justification_journal: >-
+        Réponse métier du 2026-12-11 : lorsqu'un incident est associé à une maintenance,
+        l'identifiant machine de releves_incidents fait foi.
+
+  - id: SIL-MNT-02
+    version: 1
+    titre: Une maintenance réactive peut exister sans incident déclaré
+    categorie: maintenance
+    type: controle
+    statut: VALIDEE
+    active: true
+    justification: >-
+      related_incident_id reste facultatif ; aucune contrainte « réactive => incident »
+      n'est imposée. La table maintenance fait foi pour l'origine de la panne et la
+      distinction arrêt planifié / non planifié.
+    validateur: Jean-Luc (référent métier)
+    date: 2026-12-11
+    source: D-18
+
+  # ==========================================================================
+  # Valeurs atypiques et invalides
+  # ==========================================================================
+  - id: SIL-ATY-01
+    version: 1
+    titre: Détection de la valeur sentinelle de température 9999
+    categorie: atypies
+    type: detection
+    statut: VALIDEE
+    active: true
+    justification: >-
+      Une température de 9999 °C indique une valeur que le capteur ne sait pas traiter.
+      Elle est signalée ; son remplacement éventuel par NULL est en attente (SIL-ATY-10).
+    validateur: Jean-Luc (référent métier)
+    date: 2026-12-11
+    source: D-19
+    parametres:
+      variable: temperature_c
+      valeurs_sentinelles: ["9999"]
+
+  - id: SIL-ATY-02
+    version: 1
+    titre: Détection des mesures négatives
+    categorie: atypies
+    type: detection
+    statut: VALIDEE
+    active: true
+    justification: >-
+      Les mesures négatives ne sont pas possibles : elles sont signalées comme invalides,
+      sans remplacement (SIL-ATY-10 en attente).
+    validateur: Jean-Luc (référent métier)
+    date: 2026-12-11
+    source: D-19
+    parametres:
+      variables: [temperature_c, pressure_bar, voltage_mean_v, rotation_mean_rpm, pieces_produced]
+
+  - id: SIL-ATY-03
+    version: 1
+    titre: Plage de référence de température 32 à 80 °C (signalement)
+    categorie: atypies
+    type: detection
+    statut: VALIDEE
+    active: true
+    justification: >-
+      Plage de référence observée, constante entre les modèles. Son caractère strict
+      n'est pas confirmé (SIL-ATY-11) : un dépassement est seulement signalé, jamais
+      rejeté ni corrigé.
+    validateur: Jean-Luc (référent métier)
+    date: 2026-12-11
+    source: D-19
+    parametres:
+      variable: temperature_c
+      minimum: 32
+      maximum: 80
+
+  - id: SIL-ATY-04
+    version: 1
+    titre: Conserver les pics plausibles et les dépassements de capacité
+    categorie: atypies
+    type: detection
+    statut: VALIDEE
+    active: true
+    justification: >-
+      Les pics inhabituels peuvent être des précurseurs de panne et les dépassements de
+      la capacité horaire déclarée sont possibles et légitimes : ils sont détectés pour
+      le diagnostic et conservés tels quels. pieces_produced est une production horaire.
+    validateur: Jean-Luc (référent métier)
+    date: 2026-12-11
+    source: D-19
+    parametres:
+      variable_production: pieces_produced
+      capacite_reference: max_hourly_capacity_pieces
+
+  - id: SIL-ATY-05
+    version: 1
+    titre: Bornes IQR par modèle (diagnostic descriptif)
+    categorie: atypies
+    type: diagnostic
+    statut: VALIDEE
+    active: true
+    justification: >-
+      Bornes de Tukey (Q1 - 1,5 IQR, Q3 + 1,5 IQR) par modèle et par variable, à titre
+      DESCRIPTIF pour les boxplots. Ce ne sont pas des bornes métier : aucune valeur
+      n'est rejetée ni modifiée.
+    validateur: Porteur du projet (TP2)
+    date: 2026-12-11
+    source: Consigne de l'étape 3-A
+    parametres:
+      variables: [temperature_c, pressure_bar, rotation_mean_rpm]
+      coefficient_iqr: 1.5
+      fenetre_contexte_heures: 48
+
+  # ==========================================================================
+  # RGPD
+  # ==========================================================================
+  - id: SIL-RGPD-01
+    version: 1
+    titre: Aucune donnée opérateur brute dans Silver
+    categorie: rgpd
+    type: controle
+    statut: VALIDEE
+    active: true
+    justification: >-
+      Les noms, badges et commentaires bruts ne sont ni lus par le pipeline ni publiés.
+      Le métier souhaite les conserver sous forme anonymisée lorsqu'ils désignent une
+      personne ; la méthode reste à décider (SIL-RGPD-10).
+    validateur: Jean-Luc (référent métier)
+    date: 2026-12-11
+    source: D-20, P-01
+    parametres:
+      colonnes_exclues: [operator_name, operator_badge, comment]
+
+  # ==========================================================================
+  # Réponses métier complémentaires (étape 3-B, 2026-12-11)
+  # Règles VALIDEE mais active: false = relèvent du temps B (aucune imputation au temps A)
+  # ==========================================================================
+  - id: SIL-MISS-10
+    version: 1
+    titre: Température nulle invalide, autres zéros conservés
+    categorie: valeurs_manquantes
+    type: detection
+    statut: VALIDEE
+    active: true
+    justification: >-
+      Une température de 0 est invalide (détectée, valeur originale conservée) ; les
+      autres zéros sont conservés faute de précision supplémentaire.
+    validateur: Jean-Luc (référent métier)
+    date: 2026-12-11
+    source: D-26
+    parametres:
+      variables_zero_invalide: [temperature_c]
+
+  - id: SIL-MISS-11
+    version: 1
+    titre: LOCF causal 2 h maximum si machine en fonctionnement (temps B)
+    categorie: imputation
+    type: transformation
+    statut: VALIDEE
+    active: false
+    justification: >-
+      Report de la dernière valeur observée (causal) sur 2 h maximum si la machine
+      fonctionne ; au-delà, exclusion du futur entraînement ; à l'arrêt, absence sans
+      objet. Relève du temps B : non exécutée tant que le temps A n'est pas validé.
+    validateur: Jean-Luc (référent métier)
+    date: 2026-12-11
+    source: D-27
+    parametres:
+      duree_max_heures: 2
+
+  - id: SIL-IMP-01
+    version: 0
+    titre: Méthodes d'imputation (temps B)
+    categorie: imputation
+    type: transformation
+    statut: EN_ATTENTE
+    active: false
+    justification: Aucune imputation au temps A (D-06, D-12) ; méthodes précisées par SIL-MISS-11 et SIL-ATY-10.
+    validateur: null
+    date: 2026-12-11
+    source: Q-02
+
+  - id: SIL-ATY-10
+    version: 1
+    titre: Mesures impossibles - plus proche voisin envisagé au temps B
+    categorie: atypies
+    type: transformation
+    statut: VALIDEE
+    active: false
+    justification: >-
+      Remplacement par plus proche voisin à envisager au temps B ; les mesures
+      originales sont conservées en Silver. Non exécutée au temps A.
+    validateur: Jean-Luc (référent métier)
+    date: 2026-12-11
+    source: D-28
+
+  - id: SIL-ATY-11
+    version: 1
+    titre: Capteurs bornés - valeurs aux extrêmes préservées
+    categorie: atypies
+    type: detection
+    statut: VALIDEE
+    active: true
+    justification: >-
+      Les capteurs sont bornés : les valeurs égales aux bornes (32/80 °C, 160 bar,
+      1100/1900 tr/min...) sont légitimes et préservées. La plage 32-80 °C n'est pas une
+      règle de rejet.
+    validateur: Jean-Luc (référent métier)
+    date: 2026-12-11
+    source: D-28, Q-22, Q-27
+
+  - id: SIL-ATY-12
+    version: 0
+    titre: Bornes de pression, tension et rotation
+    categorie: atypies
+    type: detection
+    statut: EN_ATTENTE
+    active: false
+    justification: Bornes non fournies par le métier.
+    validateur: null
+    date: 2026-12-11
+    source: Q-13
+
+  - id: SIL-INC-10
+    version: 1
+    titre: Incident sans type actif exclu du Silver analytique s'il n'a aucune maintenance
+    categorie: incidents
+    type: transformation
+    statut: VALIDEE
+    active: true
+    justification: >-
+      Un incident sans indicateur type_* actif est exclu du Silver analytique
+      uniquement s'il n'a aucune maintenance associée. Chaque exclusion est tracée
+      (journal, silver_run.summary, artefacts) avec sa provenance Bronze.
+    validateur: Jean-Luc (référent métier)
+    date: 2026-12-11
+    source: D-29
+
+  - id: SIL-INC-11
+    version: 1
+    titre: Shift calculé depuis l'heure UTC, codes source contrôlés
+    categorie: incidents
+    type: transformation
+    statut: VALIDEE
+    active: true
+    justification: >-
+      matin [05h, 13h[, apres-midi [13h, 21h[, nuit [21h, 05h[ en UTC. Silver porte le
+      shift calculé ; les codes source divergents sont comptés et tracés (le code source
+      reste accessible via la provenance).
+    validateur: Jean-Luc (référent métier)
+    date: 2026-12-11
+    source: D-30
+    parametres:
+      creneaux:
+        - {code: matin, debut: 5, fin: 13}
+        - {code: apres-midi, debut: 13, fin: 21}
+        - {code: nuit, debut: 21, fin: 5}
+
+  - id: SIL-MNT-10
+    version: 1
+    titre: action_type et maintenance_type conservés tous les deux
+    categorie: maintenance
+    type: controle
+    statut: VALIDEE
+    active: true
+    justification: Aucune dépendance systématique entre action_type et maintenance_type.
+    validateur: Jean-Luc (référent métier)
+    date: 2026-12-11
+    source: D-31
+
+  - id: SIL-MNT-11
+    version: 1
+    titre: maintenance_at = début d'intervention ; duration_hours = durée d'intervention
+    categorie: maintenance
+    type: controle
+    statut: VALIDEE
+    active: true
+    justification: duration_hours n'est pas la durée totale d'arrêt.
+    validateur: Jean-Luc (référent métier)
+    date: 2026-12-11
+    source: D-31
+
+  - id: SIL-MNT-12
+    version: 1
+    titre: proactive = arrêt planifié ; reactive = arrêt non planifié
+    categorie: maintenance
+    type: controle
+    statut: VALIDEE
+    active: true
+    justification: Toute autre valeur de maintenance_type bloque la construction.
+    validateur: Jean-Luc (référent métier)
+    date: 2026-12-11
+    source: D-31
+    parametres:
+      types:
+        proactive: arret_planifie
+        reactive: arret_non_planifie
+
+  - id: SIL-REF-10
+    version: 0
+    titre: Traitement d'un identifiant machine inconnu (nouvelle machine)
+    categorie: references
+    type: transformation
+    statut: EN_ATTENTE
+    active: false
+    justification: En attendant, SIL-REF-02 bloque la construction (0 cas dans le lot).
+    validateur: null
+    date: 2026-12-11
+    source: Q-25
+
+  - id: SIL-RGPD-10
+    version: 1
+    titre: Pseudonymisation des opérateurs dans une structure restreinte (à implémenter)
+    categorie: rgpd
+    type: transformation
+    statut: VALIDEE
+    active: false
+    justification: >-
+      Pseudonymisation acceptée ; badges partagés ; aucun besoin de suivi individuel.
+      Structure restreinte, pseudonymes sécurisés (clé hors Git), aucun identifiant brut.
+      Non implémentée à l'étape 3-B : champs opérateur en attente, non exposés.
+    validateur: Jean-Luc (référent métier)
+    date: 2026-12-11
+    source: D-32
+
+  - id: SIL-RGPD-12
+    version: 1
+    titre: Commentaires - publier uniquement les contenus métier contrôlés
+    categorie: rgpd
+    type: transformation
+    statut: VALIDEE
+    active: false
+    justification: >-
+      Analyse locale des commentaires distincts ; seuls les contenus contrôlés par le
+      métier seront publiés ; les autres restent en attente avec provenance. Aucune
+      liste contrôlée reçue : tous les commentaires restent en attente, non exposés.
+    validateur: Jean-Luc (référent métier)
+    date: 2026-12-11
+    source: D-32
+
+  - id: SIL-RGPD-13
+    version: 1
+    titre: maintenance.description conservée après contrôle de confidentialité
+    categorie: rgpd
+    type: controle
+    statut: VALIDEE
+    active: true
+    justification: >-
+      Contrôle bloquant : aucune description ne doit contenir un nom ou un badge
+      d'opérateur présent dans Bronze (comparaison en mémoire, comptage seulement).
+    validateur: Jean-Luc (référent métier)
+    date: 2026-12-11
+    source: D-32

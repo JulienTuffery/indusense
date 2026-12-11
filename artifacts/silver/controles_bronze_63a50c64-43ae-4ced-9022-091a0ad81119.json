@@ -1,0 +1,370 @@
+{
+  "generated_at_utc": "2026-12-11T13:06:40.041540+00:00",
+  "step": "TP2 - temps A - analyse Bronze avant Silver (lecture seule)",
+  "reference_batch_id": "63a50c64-43ae-4ced-9022-091a0ad81119",
+  "compared_batch_ids": [
+    "43f0e848-39a3-46d5-b32d-071650573ed6",
+    "289221f9-a43f-495f-a84a-b7f1400990e7"
+  ],
+  "code_rules_version": "infer-rules-v2",
+  "code_checksum_version": "json-values-v1",
+  "batches": [
+    {
+      "batch_id": "289221f9-a43f-495f-a84a-b7f1400990e7",
+      "status": "SUCCEEDED",
+      "debut_utc": "2026-12-10 14:12:25.808460+00:00",
+      "fin_utc": "2026-12-10 14:12:51.076026+00:00",
+      "duree_s": "25.268",
+      "rules_version": "infer-rules-v1",
+      "checksum_version": "json-values-v1",
+      "telemetry": "135626",
+      "releves_incidents": "1245",
+      "machine": "15",
+      "maintenance": "115"
+    },
+    {
+      "batch_id": "43f0e848-39a3-46d5-b32d-071650573ed6",
+      "status": "SUCCEEDED",
+      "debut_utc": "2026-12-10 14:12:52.548567+00:00",
+      "fin_utc": "2026-12-10 14:13:19.591285+00:00",
+      "duree_s": "27.043",
+      "rules_version": "infer-rules-v1",
+      "checksum_version": "json-values-v1",
+      "telemetry": "135626",
+      "releves_incidents": "1245",
+      "machine": "15",
+      "maintenance": "115"
+    },
+    {
+      "batch_id": "63a50c64-43ae-4ced-9022-091a0ad81119",
+      "status": "SUCCEEDED",
+      "debut_utc": "2026-12-10 14:25:20.743315+00:00",
+      "fin_utc": "2026-12-10 14:25:46.670396+00:00",
+      "duree_s": "25.927",
+      "rules_version": "infer-rules-v2",
+      "checksum_version": "json-values-v1",
+      "telemetry": "135626",
+      "releves_incidents": "1245",
+      "machine": "15",
+      "maintenance": "115"
+    }
+  ],
+  "reference_check": [
+    {
+      "table": "telemetry",
+      "attendu": "135626",
+      "en_base": "135626",
+      "lues": "135626",
+      "inserees": "135626",
+      "erreurs": "0",
+      "rules_version": "infer-rules-v2",
+      "checksum_version": "json-values-v1",
+      "sha256_fichier": "68ec8dd09b691e68…",
+      "en_base = attendu": "True",
+      "lues = inserees + erreurs": "True",
+      "inserees = en_base": "True"
+    },
+    {
+      "table": "releves_incidents",
+      "attendu": "1245",
+      "en_base": "1245",
+      "lues": "1245",
+      "inserees": "1245",
+      "erreurs": "0",
+      "rules_version": "infer-rules-v2",
+      "checksum_version": "json-values-v1",
+      "sha256_fichier": "be7204b3320a39fa…",
+      "en_base = attendu": "True",
+      "lues = inserees + erreurs": "True",
+      "inserees = en_base": "True"
+    },
+    {
+      "table": "machine",
+      "attendu": "15",
+      "en_base": "15",
+      "lues": "15",
+      "inserees": "15",
+      "erreurs": "0",
+      "rules_version": "infer-rules-v2",
+      "checksum_version": "json-values-v1",
+      "sha256_fichier": "9eb877ae806515e8…",
+      "en_base = attendu": "True",
+      "lues = inserees + erreurs": "True",
+      "inserees = en_base": "True"
+    },
+    {
+      "table": "maintenance",
+      "attendu": "115",
+      "en_base": "115",
+      "lues": "115",
+      "inserees": "115",
+      "erreurs": "0",
+      "rules_version": "infer-rules-v2",
+      "checksum_version": "json-values-v1",
+      "sha256_fichier": "9eb877ae806515e8…",
+      "en_base = attendu": "True",
+      "lues = inserees + erreurs": "True",
+      "inserees = en_base": "True"
+    }
+  ],
+  "comparison": [
+    {
+      "lot_compare": "43f0e848…",
+      "table": "telemetry",
+      "positions_communes": "135626",
+      "seulement_ref": "0",
+      "seulement_autre": "0",
+      "checksums_identiques": "135626",
+      "checksums_differents": "0",
+      "valeurs_differentes": "0",
+      "completude_differente": "0",
+      "lignes_types_differents": "0",
+      "checksums_ref_hors_autre": "0",
+      "checksums_autre_hors_ref": "0"
+    },
+    {
+      "lot_compare": "43f0e848…",
+      "table": "releves_incidents",
+      "positions_communes": "1245",
+      "seulement_ref": "0",
+      "seulement_autre": "0",
+      "checksums_identiques": "1245",
+      "checksums_differents": "0",
+      "valeurs_differentes": "0",
+      "completude_differente": "0",
+      "lignes_types_differents": "1245",
+      "checksums_ref_hors_autre": "0",
+      "checksums_autre_hors_ref": "0"
+    },
+    {
+      "lot_compare": "43f0e848…",
+      "table": "machine",
+      "positions_communes": "15",
+      "seulement_ref": "0",
+      "seulement_autre": "0",
+      "checksums_identiques": "15",
+      "checksums_differents": "0",
+      "valeurs_differentes": "0",
+      "completude_differente": "0",
+      "lignes_types_differents": "0",
+      "checksums_ref_hors_autre": "0",
+      "checksums_autre_hors_ref": "0"
+    },
+    {
+      "lot_compare": "43f0e848…",
+      "table": "maintenance",
+      "positions_communes": "115",
+      "seulement_ref": "0",
+      "seulement_autre": "0",
+      "checksums_identiques": "115",
+      "checksums_differents": "0",
+      "valeurs_differentes": "0",
+      "completude_differente": "0",
+      "lignes_types_differents": "0",
+      "checksums_ref_hors_autre": "0",
+      "checksums_autre_hors_ref": "0"
+    },
+    {
+      "lot_compare": "289221f9…",
+      "table": "telemetry",
+      "positions_communes": "135626",
+      "seulement_ref": "0",
+      "seulement_autre": "0",
+      "checksums_identiques": "135626",
+      "checksums_differents": "0",
+      "valeurs_differentes": "0",
+      "completude_differente": "0",
+      "lignes_types_differents": "0",
+      "checksums_ref_hors_autre": "0",
+      "checksums_autre_hors_ref": "0"
+    },
+    {
+      "lot_compare": "289221f9…",
+      "table": "releves_incidents",
+      "positions_communes": "1245",
+      "seulement_ref": "0",
+      "seulement_autre": "0",
+      "checksums_identiques": "1245",
+      "checksums_differents": "0",
+      "valeurs_differentes": "0",
+      "completude_differente": "0",
+      "lignes_types_differents": "1245",
+      "checksums_ref_hors_autre": "0",
+      "checksums_autre_hors_ref": "0"
+    },
+    {
+      "lot_compare": "289221f9…",
+      "table": "machine",
+      "positions_communes": "15",
+      "seulement_ref": "0",
+      "seulement_autre": "0",
+      "checksums_identiques": "15",
+      "checksums_differents": "0",
+      "valeurs_differentes": "0",
+      "completude_differente": "0",
+      "lignes_types_differents": "0",
+      "checksums_ref_hors_autre": "0",
+      "checksums_autre_hors_ref": "0"
+    },
+    {
+      "lot_compare": "289221f9…",
+      "table": "maintenance",
+      "positions_communes": "115",
+      "seulement_ref": "0",
+      "seulement_autre": "0",
+      "checksums_identiques": "115",
+      "checksums_differents": "0",
+      "valeurs_differentes": "0",
+      "completude_differente": "0",
+      "lignes_types_differents": "0",
+      "checksums_ref_hors_autre": "0",
+      "checksums_autre_hors_ref": "0"
+    }
+  ],
+  "typing_differences": [
+    {
+      "table": "releves_incidents",
+      "colonne": "operator_name",
+      "289221f9…": "text / CATEGORIAL",
+      "43f0e848…": "text / CATEGORIAL",
+      "63a50c64…": "text / IDENTIFIER"
+    }
+  ],
+  "checksum_integrity": [
+    {
+      "batch_id": "63a50c64…",
+      "table": "telemetry",
+      "lignes": "135626",
+      "checksums_non_conformes": "0",
+      "completudes_non_conformes": "0"
+    },
+    {
+      "batch_id": "63a50c64…",
+      "table": "releves_incidents",
+      "lignes": "1245",
+      "checksums_non_conformes": "0",
+      "completudes_non_conformes": "0"
+    },
+    {
+      "batch_id": "63a50c64…",
+      "table": "machine",
+      "lignes": "15",
+      "checksums_non_conformes": "0",
+      "completudes_non_conformes": "0"
+    },
+    {
+      "batch_id": "63a50c64…",
+      "table": "maintenance",
+      "lignes": "115",
+      "checksums_non_conformes": "0",
+      "completudes_non_conformes": "0"
+    },
+    {
+      "batch_id": "43f0e848…",
+      "table": "telemetry",
+      "lignes": "135626",
+      "checksums_non_conformes": "0",
+      "completudes_non_conformes": "0"
+    },
+    {
+      "batch_id": "43f0e848…",
+      "table": "releves_incidents",
+      "lignes": "1245",
+      "checksums_non_conformes": "0",
+      "completudes_non_conformes": "0"
+    },
+    {
+      "batch_id": "43f0e848…",
+      "table": "machine",
+      "lignes": "15",
+      "checksums_non_conformes": "0",
+      "completudes_non_conformes": "0"
+    },
+    {
+      "batch_id": "43f0e848…",
+      "table": "maintenance",
+      "lignes": "115",
+      "checksums_non_conformes": "0",
+      "completudes_non_conformes": "0"
+    },
+    {
+      "batch_id": "289221f9…",
+      "table": "telemetry",
+      "lignes": "135626",
+      "checksums_non_conformes": "0",
+      "completudes_non_conformes": "0"
+    },
+    {
+      "batch_id": "289221f9…",
+      "table": "releves_incidents",
+      "lignes": "1245",
+      "checksums_non_conformes": "0",
+      "completudes_non_conformes": "0"
+    },
+    {
+      "batch_id": "289221f9…",
+      "table": "machine",
+      "lignes": "15",
+      "checksums_non_conformes": "0",
+      "completudes_non_conformes": "0"
+    },
+    {
+      "batch_id": "289221f9…",
+      "table": "maintenance",
+      "lignes": "115",
+      "checksums_non_conformes": "0",
+      "completudes_non_conformes": "0"
+    }
+  ],
+  "same_data_verdict": {
+    "fichiers sources identiques (SHA-256)": true,
+    "mêmes positions source (aucune position orpheline)": true,
+    "toutes les positions comparées": true,
+    "row_checksum identiques à chaque position": true,
+    "valeurs source identiques à chaque position": true,
+    "multiensembles de checksums identiques": true,
+    "complétude identique": true,
+    "checksums stockés conformes au recalcul": true
+  },
+  "versions": [
+    {
+      "batch_id": "289221f9-a43f-495f-a84a-b7f1400990e7",
+      "base : règles appliquées au lot": "infer-rules-v1",
+      "rapport : règles du lot": "(pas de rapport)",
+      "rapport : règles du « code actuel »": "(pas de rapport)",
+      "rapport : type operator_name": "(pas de rapport)",
+      "code actuel": "infer-rules-v2"
+    },
+    {
+      "batch_id": "43f0e848-39a3-46d5-b32d-071650573ed6",
+      "base : règles appliquées au lot": "infer-rules-v1",
+      "rapport : règles du lot": "infer-rules-v1",
+      "rapport : règles du « code actuel »": "infer-rules-v2",
+      "rapport : type operator_name": "text / CATEGORIAL",
+      "code actuel": "infer-rules-v2"
+    },
+    {
+      "batch_id": "63a50c64-43ae-4ced-9022-091a0ad81119",
+      "base : règles appliquées au lot": "infer-rules-v2",
+      "rapport : règles du lot": "infer-rules-v2",
+      "rapport : règles du « code actuel »": "infer-rules-v1",
+      "rapport : type operator_name": "text / IDENTIFIER",
+      "code actuel": "infer-rules-v2"
+    }
+  ],
+  "quality_findings": {
+    "telemetry : lignes strictement identiques (même checksum)": 0,
+    "telemetry : lignes en surnombre sur la clé (machine_id, timestamp)": 1346,
+    "telemetry : couples (machine_id, timestamp) concernés": 1340,
+    "telemetry : lignes avec au moins une mesure vide": 2828,
+    "telemetry : timestamp sans fuseau horaire (format AAAA-MM-JJ HH:MM:SS)": 135626,
+    "maintenance : maintenance_at avec fuseau (+00)": 115,
+    "releves_incidents : incident_id en double": 0,
+    "releves_incidents : incidents dont le nombre d'indicateurs type_* à 1 est différent de 1": 15,
+    "telemetry : machine_id absente du référentiel machine": 0,
+    "releves_incidents : machine_id absente du référentiel machine": 0,
+    "maintenance : machine_code absent du référentiel machine": 0,
+    "maintenance : related_incident_id renseigné mais introuvable": 0,
+    "maintenance : related_incident_id NULL": 90
+  }
+}

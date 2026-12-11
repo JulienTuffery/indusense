@@ -1,0 +1,651 @@
+{
+  "nature": "DÉFINITIF - construction Silver en base, silver_run dfb6acbe, statut EN_REVUE",
+  "lot_bronze": "63a50c64-43ae-4ced-9022-091a0ad81119",
+  "regles": {
+    "version": "silver-rules-v2",
+    "sha256": "0bbf35a36d466fa894b583f52ce7302bf223dd47a7ec7d30b2d4ce4d728b5724"
+  },
+  "valeurs_manquantes": [
+    {
+      "variable": "temperature_c",
+      "observations": 134280,
+      "cellules_vides": 883,
+      "part_vide_pct": 0.658,
+      "zeros_conserves": 0
+    },
+    {
+      "variable": "pressure_bar",
+      "observations": 134280,
+      "cellules_vides": 982,
+      "part_vide_pct": 0.731,
+      "zeros_conserves": 0
+    },
+    {
+      "variable": "voltage_mean_v",
+      "observations": 134280,
+      "cellules_vides": 0,
+      "part_vide_pct": 0.0,
+      "zeros_conserves": 0
+    },
+    {
+      "variable": "rotation_mean_rpm",
+      "observations": 134280,
+      "cellules_vides": 949,
+      "part_vide_pct": 0.707,
+      "zeros_conserves": 0
+    },
+    {
+      "variable": "pieces_produced",
+      "observations": 134280,
+      "cellules_vides": 0,
+      "part_vide_pct": 0.0,
+      "zeros_conserves": 270
+    }
+  ],
+  "heures_sans_releve": [
+    {
+      "machine_code": "MACH-01",
+      "heures_attendues": 8952,
+      "heures_observees": 8952,
+      "heures_sans_releve": 0,
+      "premiere_heure_manquante": "NaT"
+    },
+    {
+      "machine_code": "MACH-02",
+      "heures_attendues": 8952,
+      "heures_observees": 8952,
+      "heures_sans_releve": 0,
+      "premiere_heure_manquante": "NaT"
+    },
+    {
+      "machine_code": "MACH-03",
+      "heures_attendues": 8952,
+      "heures_observees": 8952,
+      "heures_sans_releve": 0,
+      "premiere_heure_manquante": "NaT"
+    },
+    {
+      "machine_code": "MACH-04",
+      "heures_attendues": 8952,
+      "heures_observees": 8952,
+      "heures_sans_releve": 0,
+      "premiere_heure_manquante": "NaT"
+    },
+    {
+      "machine_code": "MACH-05",
+      "heures_attendues": 8952,
+      "heures_observees": 8952,
+      "heures_sans_releve": 0,
+      "premiere_heure_manquante": "NaT"
+    },
+    {
+      "machine_code": "MACH-06",
+      "heures_attendues": 8952,
+      "heures_observees": 8952,
+      "heures_sans_releve": 0,
+      "premiere_heure_manquante": "NaT"
+    },
+    {
+      "machine_code": "MACH-07",
+      "heures_attendues": 8952,
+      "heures_observees": 8952,
+      "heures_sans_releve": 0,
+      "premiere_heure_manquante": "NaT"
+    },
+    {
+      "machine_code": "MACH-08",
+      "heures_attendues": 8952,
+      "heures_observees": 8952,
+      "heures_sans_releve": 0,
+      "premiere_heure_manquante": "NaT"
+    },
+    {
+      "machine_code": "MACH-09",
+      "heures_attendues": 8952,
+      "heures_observees": 8952,
+      "heures_sans_releve": 0,
+      "premiere_heure_manquante": "NaT"
+    },
+    {
+      "machine_code": "MACH-10",
+      "heures_attendues": 8952,
+      "heures_observees": 8952,
+      "heures_sans_releve": 0,
+      "premiere_heure_manquante": "NaT"
+    },
+    {
+      "machine_code": "MACH-11",
+      "heures_attendues": 8952,
+      "heures_observees": 8952,
+      "heures_sans_releve": 0,
+      "premiere_heure_manquante": "NaT"
+    },
+    {
+      "machine_code": "MACH-12",
+      "heures_attendues": 8952,
+      "heures_observees": 8952,
+      "heures_sans_releve": 0,
+      "premiere_heure_manquante": "NaT"
+    },
+    {
+      "machine_code": "MACH-13",
+      "heures_attendues": 8952,
+      "heures_observees": 8952,
+      "heures_sans_releve": 0,
+      "premiere_heure_manquante": "NaT"
+    },
+    {
+      "machine_code": "MACH-14",
+      "heures_attendues": 8952,
+      "heures_observees": 8952,
+      "heures_sans_releve": 0,
+      "premiere_heure_manquante": "NaT"
+    },
+    {
+      "machine_code": "MACH-15",
+      "heures_attendues": 8952,
+      "heures_observees": 8952,
+      "heures_sans_releve": 0,
+      "premiere_heure_manquante": "NaT"
+    }
+  ],
+  "sequences_absence": [
+    {
+      "variable": "pressure_bar",
+      "sequences": 126,
+      "duree_max_heures": 12,
+      "sequences_plus_de_2h": 126
+    },
+    {
+      "variable": "rotation_mean_rpm",
+      "sequences": 123,
+      "duree_max_heures": 12,
+      "sequences_plus_de_2h": 123
+    },
+    {
+      "variable": "temperature_c",
+      "sequences": 115,
+      "duree_max_heures": 15,
+      "sequences_plus_de_2h": 115
+    }
+  ],
+  "reemissions": {
+    "groupes_multiples": 1340,
+    "groupes_par_taille": {
+      "2": 1334,
+      "3": 6
+    },
+    "reemissions_ecartees": 1346,
+    "copies_exactes": 0,
+    "reemissions_valeurs_differentes": 1340,
+    "groupes_ou_la_mesure_differe": {
+      "temperature_c": 1304,
+      "pressure_bar": 1303,
+      "voltage_mean_v": 1312,
+      "rotation_mean_rpm": 1300,
+      "pieces_produced": 0
+    },
+    "derniere_emission_moins_complete": 3,
+    "ecart_positions_premiere_derniere": {
+      "1": 1334,
+      "2": 6
+    }
+  },
+  "valeurs_invalides": [
+    {
+      "regle": "SIL-ATY-01",
+      "detection": "temperature_c sentinelle ['9999']",
+      "observations": 0
+    },
+    {
+      "regle": "SIL-ATY-02",
+      "detection": "temperature_c < 0",
+      "observations": 0
+    },
+    {
+      "regle": "SIL-ATY-02",
+      "detection": "pressure_bar < 0",
+      "observations": 0
+    },
+    {
+      "regle": "SIL-ATY-02",
+      "detection": "voltage_mean_v < 0",
+      "observations": 0
+    },
+    {
+      "regle": "SIL-ATY-02",
+      "detection": "rotation_mean_rpm < 0",
+      "observations": 0
+    },
+    {
+      "regle": "SIL-ATY-02",
+      "detection": "pieces_produced < 0",
+      "observations": 0
+    },
+    {
+      "regle": "SIL-MISS-10",
+      "detection": "temperature_c = 0 (invalide, conservé)",
+      "observations": 0
+    },
+    {
+      "regle": "SIL-ATY-03",
+      "detection": "temperature_c < 32 (référence non stricte)",
+      "observations": 0
+    },
+    {
+      "regle": "SIL-ATY-03",
+      "detection": "temperature_c > 80 (référence non stricte)",
+      "observations": 0
+    }
+  ],
+  "accumulations_extremes": [
+    {
+      "variable": "temperature_c",
+      "minimum": 32.0,
+      "obs_au_minimum": 2,
+      "maximum": 80.0,
+      "obs_au_maximum": 24
+    },
+    {
+      "variable": "pressure_bar",
+      "minimum": 160.0,
+      "obs_au_minimum": 32,
+      "maximum": 215.814,
+      "obs_au_maximum": 1
+    },
+    {
+      "variable": "voltage_mean_v",
+      "minimum": 220.9,
+      "obs_au_minimum": 1,
+      "maximum": 242.0,
+      "obs_au_maximum": 12
+    },
+    {
+      "variable": "rotation_mean_rpm",
+      "minimum": 1100.0,
+      "obs_au_minimum": 27,
+      "maximum": 1900.0,
+      "obs_au_maximum": 92
+    },
+    {
+      "variable": "pieces_produced",
+      "minimum": 0.0,
+      "obs_au_minimum": 270,
+      "maximum": 114.0,
+      "obs_au_maximum": 2
+    }
+  ],
+  "distribution_durees_absence": {
+    "4": 45,
+    "5": 34,
+    "6": 54,
+    "7": 48,
+    "8": 46,
+    "9": 36,
+    "10": 37,
+    "11": 31,
+    "12": 31,
+    "14": 1,
+    "15": 1
+  },
+  "iqr_par_modele": {
+    "temperature_c": [
+      {
+        "model": "InduPress-X1",
+        "variable": "temperature_c",
+        "n": 17775,
+        "valeurs_vides": 129,
+        "machines": 2,
+        "min": 36.068,
+        "q1": 48.049,
+        "mediane": 52.218,
+        "q3": 55.6,
+        "max": 79.822,
+        "iqr": 7.551000000000002,
+        "borne_basse": 36.7225,
+        "borne_haute": 66.9265,
+        "sous_borne": 2,
+        "sur_borne": 36
+      },
+      {
+        "model": "InduPress-X2",
+        "variable": "temperature_c",
+        "n": 62194,
+        "valeurs_vides": 470,
+        "machines": 7,
+        "min": 32.0,
+        "q1": 44.35,
+        "mediane": 47.83,
+        "q3": 51.634,
+        "max": 80.0,
+        "iqr": 7.283999999999999,
+        "borne_basse": 33.42400000000001,
+        "borne_haute": 62.56,
+        "sous_borne": 13,
+        "sur_borne": 168
+      },
+      {
+        "model": "InduPress-X3",
+        "variable": "temperature_c",
+        "n": 26729,
+        "valeurs_vides": 127,
+        "machines": 3,
+        "min": 33.575,
+        "q1": 44.225,
+        "mediane": 48.212,
+        "q3": 52.205,
+        "max": 80.0,
+        "iqr": 7.979999999999997,
+        "borne_basse": 32.25500000000001,
+        "borne_haute": 64.175,
+        "sous_borne": 0,
+        "sur_borne": 39
+      },
+      {
+        "model": "InduPress-Z1",
+        "variable": "temperature_c",
+        "n": 26699,
+        "valeurs_vides": 157,
+        "machines": 3,
+        "min": 33.105,
+        "q1": 42.545,
+        "mediane": 45.975,
+        "q3": 49.831,
+        "max": 80.0,
+        "iqr": 7.286000000000001,
+        "borne_basse": 31.616,
+        "borne_haute": 60.760000000000005,
+        "sous_borne": 0,
+        "sur_borne": 50
+      }
+    ],
+    "pressure_bar": [
+      {
+        "model": "InduPress-X1",
+        "variable": "pressure_bar",
+        "n": 17823,
+        "valeurs_vides": 81,
+        "machines": 2,
+        "min": 160.0,
+        "q1": 198.3945,
+        "mediane": 199.626,
+        "q3": 200.881,
+        "max": 213.2,
+        "iqr": 2.4865000000000066,
+        "borne_basse": 194.66474999999997,
+        "borne_haute": 204.61075,
+        "sous_borne": 317,
+        "sur_borne": 41
+      },
+      {
+        "model": "InduPress-X2",
+        "variable": "pressure_bar",
+        "n": 62228,
+        "valeurs_vides": 436,
+        "machines": 7,
+        "min": 160.0,
+        "q1": 198.661,
+        "mediane": 199.912,
+        "q3": 201.185,
+        "max": 212.984,
+        "iqr": 2.524000000000001,
+        "borne_basse": 194.875,
+        "borne_haute": 204.971,
+        "sous_borne": 496,
+        "sur_borne": 111
+      },
+      {
+        "model": "InduPress-X3",
+        "variable": "pressure_bar",
+        "n": 26593,
+        "valeurs_vides": 263,
+        "machines": 3,
+        "min": 160.0,
+        "q1": 198.141,
+        "mediane": 199.599,
+        "q3": 201.096,
+        "max": 211.799,
+        "iqr": 2.9550000000000125,
+        "borne_basse": 193.70849999999996,
+        "borne_haute": 205.5285,
+        "sous_borne": 285,
+        "sur_borne": 63
+      },
+      {
+        "model": "InduPress-Z1",
+        "variable": "pressure_bar",
+        "n": 26654,
+        "valeurs_vides": 202,
+        "machines": 3,
+        "min": 160.0,
+        "q1": 198.92024999999998,
+        "mediane": 200.142,
+        "q3": 201.478,
+        "max": 215.814,
+        "iqr": 2.557750000000027,
+        "borne_basse": 195.08362499999993,
+        "borne_haute": 205.31462500000004,
+        "sous_borne": 172,
+        "sur_borne": 32
+      }
+    ],
+    "rotation_mean_rpm": [
+      {
+        "model": "InduPress-X1",
+        "variable": "rotation_mean_rpm",
+        "n": 17757,
+        "valeurs_vides": 147,
+        "machines": 2,
+        "min": 1100.0,
+        "q1": 1596.167,
+        "mediane": 1623.348,
+        "q3": 1647.567,
+        "max": 1900.0,
+        "iqr": 51.40000000000009,
+        "borne_basse": 1519.0669999999998,
+        "borne_haute": 1724.6670000000001,
+        "sous_borne": 145,
+        "sur_borne": 58
+      },
+      {
+        "model": "InduPress-X2",
+        "variable": "rotation_mean_rpm",
+        "n": 62269,
+        "valeurs_vides": 395,
+        "machines": 7,
+        "min": 1100.0,
+        "q1": 1559.963,
+        "mediane": 1590.56,
+        "q3": 1619.526,
+        "max": 1900.0,
+        "iqr": 59.5630000000001,
+        "borne_basse": 1470.6184999999998,
+        "borne_haute": 1708.8705000000002,
+        "sous_borne": 214,
+        "sur_borne": 152
+      },
+      {
+        "model": "InduPress-X3",
+        "variable": "rotation_mean_rpm",
+        "n": 26651,
+        "valeurs_vides": 205,
+        "machines": 3,
+        "min": 1100.0,
+        "q1": 1543.67,
+        "mediane": 1576.281,
+        "q3": 1605.57,
+        "max": 1900.0,
+        "iqr": 61.899999999999864,
+        "borne_basse": 1450.8200000000002,
+        "borne_haute": 1698.4199999999996,
+        "sous_borne": 148,
+        "sur_borne": 101
+      },
+      {
+        "model": "InduPress-Z1",
+        "variable": "rotation_mean_rpm",
+        "n": 26654,
+        "valeurs_vides": 202,
+        "machines": 3,
+        "min": 1133.106,
+        "q1": 1555.329,
+        "mediane": 1581.794,
+        "q3": 1613.332,
+        "max": 1900.0,
+        "iqr": 58.003000000000156,
+        "borne_basse": 1468.3244999999997,
+        "borne_haute": 1700.3365000000003,
+        "sous_borne": 49,
+        "sur_borne": 68
+      }
+    ]
+  },
+  "depassements_capacite": [
+    {
+      "machine_code": "MACH-01",
+      "model": "InduPress-X2",
+      "capacite_horaire": 48,
+      "observations": 8952,
+      "depassements": 2415,
+      "excedent_max": 13.0,
+      "part_pct": 26.98
+    },
+    {
+      "machine_code": "MACH-02",
+      "model": "InduPress-X2",
+      "capacite_horaire": 50,
+      "observations": 8952,
+      "depassements": 2455,
+      "excedent_max": 17.0,
+      "part_pct": 27.42
+    },
+    {
+      "machine_code": "MACH-03",
+      "model": "InduPress-X1",
+      "capacite_horaire": 88,
+      "observations": 8952,
+      "depassements": 2469,
+      "excedent_max": 26.0,
+      "part_pct": 27.58
+    },
+    {
+      "machine_code": "MACH-04",
+      "model": "InduPress-Z1",
+      "capacite_horaire": 47,
+      "observations": 8952,
+      "depassements": 2379,
+      "excedent_max": 14.0,
+      "part_pct": 26.58
+    },
+    {
+      "machine_code": "MACH-05",
+      "model": "InduPress-X2",
+      "capacite_horaire": 86,
+      "observations": 8952,
+      "depassements": 2468,
+      "excedent_max": 26.0,
+      "part_pct": 27.57
+    },
+    {
+      "machine_code": "MACH-06",
+      "model": "InduPress-X3",
+      "capacite_horaire": 84,
+      "observations": 8952,
+      "depassements": 2515,
+      "excedent_max": 26.0,
+      "part_pct": 28.09
+    },
+    {
+      "machine_code": "MACH-07",
+      "model": "InduPress-Z1",
+      "capacite_horaire": 89,
+      "observations": 8952,
+      "depassements": 2470,
+      "excedent_max": 25.0,
+      "part_pct": 27.59
+    },
+    {
+      "machine_code": "MACH-08",
+      "model": "InduPress-X1",
+      "capacite_horaire": 72,
+      "observations": 8952,
+      "depassements": 2451,
+      "excedent_max": 21.0,
+      "part_pct": 27.38
+    },
+    {
+      "machine_code": "MACH-09",
+      "model": "InduPress-X2",
+      "capacite_horaire": 66,
+      "observations": 8952,
+      "depassements": 2505,
+      "excedent_max": 21.0,
+      "part_pct": 27.98
+    },
+    {
+      "machine_code": "MACH-10",
+      "model": "InduPress-X3",
+      "capacite_horaire": 49,
+      "observations": 8952,
+      "depassements": 2337,
+      "excedent_max": 15.0,
+      "part_pct": 26.11
+    },
+    {
+      "machine_code": "MACH-11",
+      "model": "InduPress-X2",
+      "capacite_horaire": 62,
+      "observations": 8952,
+      "depassements": 2522,
+      "excedent_max": 17.0,
+      "part_pct": 28.17
+    },
+    {
+      "machine_code": "MACH-12",
+      "model": "InduPress-Z1",
+      "capacite_horaire": 52,
+      "observations": 8952,
+      "depassements": 2412,
+      "excedent_max": 15.0,
+      "part_pct": 26.94
+    },
+    {
+      "machine_code": "MACH-13",
+      "model": "InduPress-X3",
+      "capacite_horaire": 57,
+      "observations": 8952,
+      "depassements": 2400,
+      "excedent_max": 17.0,
+      "part_pct": 26.81
+    },
+    {
+      "machine_code": "MACH-14",
+      "model": "InduPress-X2",
+      "capacite_horaire": 74,
+      "observations": 8952,
+      "depassements": 2517,
+      "excedent_max": 20.0,
+      "part_pct": 28.12
+    },
+    {
+      "machine_code": "MACH-15",
+      "model": "InduPress-X2",
+      "capacite_horaire": 64,
+      "observations": 8952,
+      "depassements": 2469,
+      "excedent_max": 19.0,
+      "part_pct": 27.58
+    }
+  ],
+  "incidents_indicateurs_actifs": {
+    "1": 1230,
+    "2": 15
+  },
+  "cas_atypique": {
+    "machine_code": "MACH-12",
+    "observed_at_utc": "2025-10-09T02:00:00+00:00",
+    "variable": "temperature_c",
+    "valeur": 80.0,
+    "motif": "plus grand écart IQR par modèle (2.64 IQR, SIL-ATY-05)"
+  }
+}

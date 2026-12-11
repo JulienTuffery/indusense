@@ -1,0 +1,18 @@
+{
+  "nature": "Temps B - analyse d'éligibilité, AUCUNE imputation",
+  "sequences": 364,
+  "decisions": {
+    "exclusion du futur entraînement (absence longue)": 364
+  },
+  "cellules_absentes": 2814,
+  "cellules_par_etat_machine": {
+    "fonctionnement_confirme": 2806,
+    "arret_confirme_intervention": 6,
+    "indetermine": 2
+  },
+  "cellules_potentiellement_exclues": 2808,
+  "lignes_potentiellement_exclues_distinctes": 2789,
+  "lignes_silver": 134280,
+  "part_lignes_exclues_pct": 2.077,
+  "lignes_avec_plusieurs_variables_absentes": 19
+}

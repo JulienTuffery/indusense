@@ -1,0 +1,18 @@
+variable,usage,groupe,max_gap_h,methode,regle,version,validateur,statut
+temperature_c,futur entraînement,machine_code,2,LOCF causal si fonctionnement confirmé,SIL-MISS-11,1,Jean-Luc (référent métier),VALIDEE - non appliquée (temps B)
+temperature_c,futur entraînement,machine_code,> 2,exclusion de la ligne (absence longue),SIL-MISS-11,1,Jean-Luc (référent métier),VALIDEE - non appliquée (temps B)
+temperature_c,tous,machine_code,—,aucune (arrêt confirmé : absence sans objet),SIL-MISS-11,1,Jean-Luc (référent métier),VALIDEE
+pressure_bar,futur entraînement,machine_code,2,LOCF causal si fonctionnement confirmé,SIL-MISS-11,1,Jean-Luc (référent métier),VALIDEE - non appliquée (temps B)
+pressure_bar,futur entraînement,machine_code,> 2,exclusion de la ligne (absence longue),SIL-MISS-11,1,Jean-Luc (référent métier),VALIDEE - non appliquée (temps B)
+pressure_bar,tous,machine_code,—,aucune (arrêt confirmé : absence sans objet),SIL-MISS-11,1,Jean-Luc (référent métier),VALIDEE
+rotation_mean_rpm,futur entraînement,machine_code,2,LOCF causal si fonctionnement confirmé,SIL-MISS-11,1,Jean-Luc (référent métier),VALIDEE - non appliquée (temps B)
+rotation_mean_rpm,futur entraînement,machine_code,> 2,exclusion de la ligne (absence longue),SIL-MISS-11,1,Jean-Luc (référent métier),VALIDEE - non appliquée (temps B)
+rotation_mean_rpm,tous,machine_code,—,aucune (arrêt confirmé : absence sans objet),SIL-MISS-11,1,Jean-Luc (référent métier),VALIDEE
+voltage_mean_v,futur entraînement,machine_code,2,LOCF causal si fonctionnement confirmé,SIL-MISS-11,1,Jean-Luc (référent métier),VALIDEE - non appliquée (temps B)
+voltage_mean_v,futur entraînement,machine_code,> 2,exclusion de la ligne (absence longue),SIL-MISS-11,1,Jean-Luc (référent métier),VALIDEE - non appliquée (temps B)
+voltage_mean_v,tous,machine_code,—,aucune (arrêt confirmé : absence sans objet),SIL-MISS-11,1,Jean-Luc (référent métier),VALIDEE
+temperature_c,futur entraînement,machine_code,2,"plus proche voisin causal (mesures impossibles : 9999, négatives, température 0)",SIL-ATY-10,1,Jean-Luc (référent métier),À ÉVALUER - non appliquée
+pressure_bar,futur entraînement,machine_code,2,"plus proche voisin causal (mesures impossibles : 9999, négatives, température 0)",SIL-ATY-10,1,Jean-Luc (référent métier),À ÉVALUER - non appliquée
+rotation_mean_rpm,futur entraînement,machine_code,2,"plus proche voisin causal (mesures impossibles : 9999, négatives, température 0)",SIL-ATY-10,1,Jean-Luc (référent métier),À ÉVALUER - non appliquée
+voltage_mean_v,futur entraînement,machine_code,2,"plus proche voisin causal (mesures impossibles : 9999, négatives, température 0)",SIL-ATY-10,1,Jean-Luc (référent métier),À ÉVALUER - non appliquée
+pieces_produced,tous,—,—,aucune (0 absence ; zéros conservés),SIL-MISS-02,1,Jean-Luc (référent métier),VALIDEE
